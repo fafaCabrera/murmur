@@ -1,0 +1,32 @@
+# Secrets and credentials
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# User data (voiceprints contain biometric embeddings)
+voiceprints/
+*.npy
+speaker_names.json
+
+# User config (contains local paths)
+app_config.json
+
+# Runtime artifacts
+temp/
+
+# Bundled binaries
+rclone/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store

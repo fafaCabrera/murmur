@@ -1,0 +1,28 @@
+# Core ML — torch installed separately by install.py (CUDA wheel)
+# NOTE: do NOT install torchvision — it causes NMS errors with pyannote/whisperx
+
+# Transcription
+whisperx==3.1.1
+
+# Diarization (pulled in by whisperx, pinned for stability)
+pyannote.audio==3.1.1
+pyannote.core==5.0.0
+pyannote.pipeline==3.0.1
+
+# Voice fingerprinting
+resemblyzer==0.1.1.dev0
+
+# Audio processing
+ffmpeg-python==0.2.0
+librosa==0.10.1
+soundfile==0.12.1
+
+# Numerical
+numpy==1.26.4
+scipy==1.12.0
+
+# Utilities
+faster-whisper==1.0.1
+ctranslate2==4.3.1
+python-dotenv>=1.0.0
+opencv-python>=4.8.0

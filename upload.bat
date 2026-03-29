@@ -1,11 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
 
-set "RCLONE=E:\claude\local-transcript - codex\rclone\rclone.exe"
+set "RCLONE=rclone"
 set "FILE=%~1"
 set "OUTPUT_LINK_FILE=%~2"
 set "REMOTE_ROOT=gdrive:Meetings"
-set "TEMP_LINK_FILE=%TEMP%\codex-rclone-link-%RANDOM%-%RANDOM%.txt"
+set "TEMP_LINK_FILE=%TEMP%\murmur-rclone-link-%RANDOM%-%RANDOM%.txt"
 
 if exist "%~dp0.venv\Scripts\python.exe" (
   for /f "usebackq delims=" %%I in (`"%~dp0.venv\Scripts\python.exe" "%~dp0print_config_value.py" paths.rclone_exe 2^>nul`) do set "RCLONE=%%I"

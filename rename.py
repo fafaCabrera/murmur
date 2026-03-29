@@ -68,8 +68,8 @@ def start_preview_loop(video_path: Path, entries: list):
     if video_path is None or not entries:
         return None, None, None
 
-    stop_file = Path(tempfile.gettempdir()) / f"codex-preview-stop-{uuid.uuid4().hex}.flag"
-    entries_file = Path(tempfile.gettempdir()) / f"codex-preview-entries-{uuid.uuid4().hex}.json"
+    stop_file = Path(tempfile.gettempdir()) / f"murmur-preview-stop-{uuid.uuid4().hex}.flag"
+    entries_file = Path(tempfile.gettempdir()) / f"murmur-preview-entries-{uuid.uuid4().hex}.json"
     entries_file.write_text(json.dumps(entries), encoding="utf-8")
 
     process = subprocess.Popen(

@@ -22,8 +22,8 @@ if "%~1"=="" (
     exit /b 1
 )
 
-set "COPY_DEST=G:\OBS\videos"
-set "OBSIDIAN_BASE=E:\Obsidian\Trick - Wolf\Meetings"
+set "COPY_DEST="
+set "OBSIDIAN_BASE="
 set "SOURCE_FILE=%~f1"
 for %%I in ("%SOURCE_FILE%") do (
     set "SOURCE_EXT=%%~xI"
@@ -31,9 +31,9 @@ for %%I in ("%SOURCE_FILE%") do (
     set "SOURCE_STEM=%%~nI"
 )
 for /f "delims=" %%I in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString()"') do set "RUN_ID=%%I"
-set "COPY_LOG=%TEMP%\codex-video-copy-%RUN_ID%.log"
-set "UPLOAD_LINK_FILE=%TEMP%\codex-upload-link-%RUN_ID%.txt"
-set "UPLOAD_LOG_FILE=%TEMP%\codex-upload-%RUN_ID%.log"
+set "COPY_LOG=%TEMP%\murmur-video-copy-%RUN_ID%.log"
+set "UPLOAD_LINK_FILE=%TEMP%\murmur-upload-link-%RUN_ID%.txt"
+set "UPLOAD_LOG_FILE=%TEMP%\murmur-upload-%RUN_ID%.log"
 set "SOURCE_LINK="
 
 if not exist .venv\Scripts\activate.bat (
@@ -53,7 +53,7 @@ call .venv\Scripts\activate.bat
 if /i "%SOURCE_EXT%"==".mkv" (
     if not exist "%COPY_DEST%" mkdir "%COPY_DEST%"
     echo  Starting background copy to %COPY_DEST%\%SOURCE_NAME%
-    start "codex-copy" /b powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+    start "murmur-copy" /b powershell -NoProfile -ExecutionPolicy Bypass -Command ^
         "$src = '%SOURCE_FILE%'; " ^
         "$dst = Join-Path '%COPY_DEST%' '%SOURCE_NAME%'; " ^
         "$log = '%COPY_LOG%'; " ^
@@ -67,7 +67,7 @@ if /i "%SOURCE_EXT%"==".mkv" (
 if exist "%UPLOAD_LINK_FILE%" del "%UPLOAD_LINK_FILE%"
 if exist "%UPLOAD_LOG_FILE%" del "%UPLOAD_LOG_FILE%"
 echo  Starting background upload
-start "codex-upload-%RUN_ID%" /b cmd /c call "%~dp0upload.bat" "%SOURCE_FILE%" "%UPLOAD_LINK_FILE%" ^> "%UPLOAD_LOG_FILE%" 2^>^&1
+start "murmur-upload-%RUN_ID%" /b cmd /c call "%~dp0upload.bat" "%SOURCE_FILE%" "%UPLOAD_LINK_FILE%" ^> "%UPLOAD_LOG_FILE%" 2^>^&1
 
 :: Run transcription
 echo.
@@ -91,7 +91,7 @@ if exist "%UPLOAD_LINK_FILE%" (
 if defined SOURCE_LINK (
     "%~dp0.venv\Scripts\python.exe" "%~dp0update_meeting_link.py" "%OUTPUT_MD_FILE%" "%SOURCE_NAME%" "%SOURCE_LINK%"
 ) else (
-    start "codex-linkwait-%RUN_ID%" /b powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+    start "murmur-linkwait-%RUN_ID%" /b powershell -NoProfile -ExecutionPolicy Bypass -Command ^
         "$linkFile = '%UPLOAD_LINK_FILE%'; " ^
         "$mdFile = '%OUTPUT_MD_FILE%'; " ^
         "$sourceName = '%SOURCE_NAME%'; " ^

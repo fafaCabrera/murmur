@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 echo.
 echo ============================================================
 echo   Transcription System - Installer
-echo   RTX 4090 optimized
+echo   Windows installer
 echo ============================================================
 echo.
 
